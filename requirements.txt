@@ -1,1 +1,2 @@
 mlflow==3.10.1
+dagshub

@@ -33,6 +33,13 @@ if __name__ == "__main__":
     warnings.filterwarnings("ignore")
     np.random.seed(40)
 
+    import dagshub
+    dagshub.init(repo_owner='pinnusaikiran', repo_name='mlflowexperiments', mlflow=True)
+
+    import mlflow
+    with mlflow.start_run():
+        mlflow.log_param('parameter name', 'value')
+        mlflow.log_metric('metric name', 1)
     # Read the wine-quality csv file from the URL
     csv_url = (
         "https://raw.githubusercontent.com/mlflow/mlflow/master/tests/datasets/winequality-red.csv"
@@ -82,6 +89,8 @@ if __name__ == "__main__":
 
         # remote_server_uri="https://dagshub.com/krishnaik06/mlflowexperiments.mlflow"
         # mlflow.set_tracking_uri(remote_server_uri)
+
+    
 
         tracking_url_type_store = urlparse(mlflow.get_tracking_uri()).scheme
 
